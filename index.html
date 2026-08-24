@@ -86,11 +86,14 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   border-radius:2px;
 }
 .topbar__brand .prompt{color:var(--accent);font-weight:700}
-.topbar__nav{display:flex;gap:1.3rem}
+.topbar__nav{display:flex;gap:1.1rem}
 .topbar__nav a{color:var(--ink-3);border-bottom:1px solid transparent;padding:.15rem 0}
 .topbar__nav a:hover,.topbar__nav a.is-active{color:var(--ink);border-bottom-color:var(--accent)}
-.topbar__nav a .n{color:var(--accent);opacity:.7;margin-right:.25em}
+.topbar__right{display:flex;align-items:center;gap:1.1rem}
+.lang-btn{background:none;border:1px solid var(--rule);padding:.28rem .6rem;font-family:var(--mono);font-size:.75rem;color:var(--ink-3);border-radius:2px;cursor:pointer;transition:color .2s,border-color .2s}
+.lang-btn:hover{color:var(--ink);border-color:var(--rule-2)}
 .menu-btn{display:none;background:none;border:1px solid var(--rule);padding:.35rem .6rem;font-family:var(--mono);font-size:.75rem;color:var(--ink);border-radius:2px}
+.mobile-menu{display:none}
 
 /* ============================================================
    布局
@@ -252,6 +255,10 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
 .cvrow__main h3 .org-sub{
   font-weight:400;color:var(--ink-3);font-size:.88rem;margin-left:.4rem;
 }
+.cvrow__main h3 .badge{
+  display:inline-block;width:1.35em;height:1.35em;
+  vertical-align:-.3em;margin-right:.42rem;object-fit:contain;
+}
 .cvrow__main .role{
   font-family:var(--mono);font-size:.78rem;color:var(--accent);
   margin-bottom:.55rem;display:inline-block;
@@ -380,7 +387,6 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   .mobile-menu{position:fixed;inset:0;z-index:60;background:var(--paper);padding:2rem var(--pad);display:flex;flex-direction:column;gap:1rem;transform:translateX(100%);transition:transform .3s}
   .mobile-menu.is-open{transform:translateX(0)}
   .mobile-menu a{font-family:var(--mono);font-size:1.1rem;color:var(--ink);border-bottom:1px solid var(--rule);padding:.6rem 0}
-  .mobile-menu a .n{color:var(--accent);margin-right:.5rem}
 }
 
 /* reduced motion */
@@ -397,24 +403,28 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
     <span class="sigil">黄</span>
     <span><span class="prompt">$</span> huang_zehao</span>
   </a>
-  <nav class="topbar__nav" aria-label="Section nav">
-    <a href="#about"><span class="n">01</span>about</a>
-    <a href="#edu"><span class="n">02</span>edu</a>
-    <a href="#exp"><span class="n">03</span>exp</a>
-    <a href="#work"><span class="n">04</span>work</a>
-    <a href="#repos"><span class="n">05</span>code</a>
-    <a href="#awards"><span class="n">06</span>awards</a>
-  </nav>
-  <button class="menu-btn" id="menuBtn">menu</button>
+  <div class="topbar__right">
+    <nav class="topbar__nav" aria-label="Section nav">
+      <a href="#about">about</a>
+      <a href="#edu">edu</a>
+      <a href="#exp">exp</a>
+      <a href="#work">work</a>
+      <a href="#repos">code</a>
+      <a href="#awards">awards</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="menu-btn" id="menuBtn">menu</button>
+  </div>
 </header>
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="#about"><span class="n">01</span>about</a>
-  <a href="#edu"><span class="n">02</span>edu</a>
-  <a href="#exp"><span class="n">03</span>exp</a>
-  <a href="#work"><span class="n">04</span>work</a>
-  <a href="#repos"><span class="n">05</span>code</a>
-  <a href="#awards"><span class="n">06</span>awards</a>
-  <a href="#contact"><span class="n">07</span>contact</a>
+  <a href="#about">about</a>
+  <a href="#edu">edu</a>
+  <a href="#exp">exp</a>
+  <a href="#work">work</a>
+  <a href="#repos">code</a>
+  <a href="#awards">awards</a>
+  <a href="#contact">contact</a>
 </div>
 
 <main id="top">
@@ -429,27 +439,27 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
     </div>
     <div class="hero__grid">
       <div>
-        <h1 class="hero__name">
+        <h1 class="hero__name" data-i18n="hero.name">
           黄泽豪
           <span class="en">Huang Zehao · 黄澤豪</span>
         </h1>
-        <p class="hero__tagline">
+        <p class="hero__tagline" data-i18n="hero.tag1">
           <b>东南大学</b><span class="sep">/</span>网络空间安全<span class="sep">/</span>在读硕士<span class="sep">·</span><b>2027 届</b>
         </p>
-        <p class="hero__tagline" style="font-size:.96rem;color:var(--ink-3);margin-top:-.4rem">
+        <p class="hero__tagline" data-i18n="hero.tag2" style="font-size:.96rem;color:var(--ink-3);margin-top:-.4rem">
           研究兴趣：<b>分布式优化</b> · <b>联邦学习</b> · <b>LLM Agent 工程</b> · <b>AI 安全</b>
         </p>
         <dl class="kvs">
-          <dt>location</dt><dd>南京 · 东南大学</dd>
+          <dt>location</dt><dd data-i18n="kv.loc">南京 · 东南大学</dd>
           <dt>email</dt><dd><a href="mailto:784985696@qq.com">784985696@qq.com</a></dd>
           <dt>github</dt><dd><a href="https://github.com/Jiangxiazhe" target="_blank" rel="noopener">@Jiangxiazhe</a> · 15 repos</dd>
           <dt>phone</dt><dd>(+86) 176-0204-8883</dd>
-          <dt>status</dt><dd>实习中 · 寻 2027 秋招机会</dd>
+          <dt>status</dt><dd data-i18n="kv.status">实习中 · 寻 2027 秋招机会</dd>
         </dl>
         <div class="hero__cta">
           <a class="btn btn--solid" href="https://github.com/Jiangxiazhe" target="_blank" rel="noopener">github<span class="arrow">↗</span></a>
           <a class="btn" href="mailto:784985696@qq.com">email</a>
-          <a class="btn" href="https://jiangxiazhe.github.io/" target="_blank" rel="noopener">cv.pdf<span class="arrow">↗</span></a>
+          <a class="btn" href="cv.pdf" target="_blank" rel="noopener">cv.pdf<span class="arrow">↗</span></a>
         </div>
       </div>
       <aside class="idcard" aria-label="Profile card">
@@ -457,9 +467,9 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
           <span>profile.card</span>
           <div class="dots"><i></i><i></i><i></i></div>
         </div>
-        <div class="idcard__row"><span>name</span><span>黄泽豪</span></div>
+        <div class="idcard__row"><span>name</span><span data-i18n="card.name">黄泽豪</span></div>
         <div class="idcard__row"><span>role</span><span>MS candidate</span></div>
-        <div class="idcard__row"><span>school</span><span>SEU / 网安</span></div>
+        <div class="idcard__row"><span>school</span><span data-i18n="card.school">SEU / 网安</span></div>
         <div class="idcard__row"><span>year</span><span>2024–2027</span></div>
         <div class="idcard__row"><span>focus</span><span>FedOpt · LLM</span></div>
         <div class="idcard__row"><span>langs</span><span>Python · Go</span></div>
@@ -476,19 +486,16 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§01</span>
-      <h2 class="sec__h2">关于<span class="en">About</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.about">关于<span class="en">About</span></h2>
       <span class="line"></span>
       <span class="sec__sub">profile.md</span>
     </div>
     <div class="prose">
-      <p>
-        我是一名关注<span class="kw">分布式优化与智能体工程</span>的研究型工程师，目前在东南大学网络空间安全学院攻读硕士学位。本科同样毕业于东南大学，方向为<b>联邦学习优化算法</b>——在 Non-IID 数据异质性场景下，证明了融合 Nesterov 动量与解耦权重衰减的自适应算法在非凸问题上的 <code>O(1/√T)</code> 收敛速率，并在 ResNet18 / ViT / RoBERTa-LoRA 上验证优于 FedAvg / FedAdam 等基线。
+      <p data-i18n="about.p1">
+        本硕都在东南大学网安学院，目前硕士在读。研究方向是<span class="kw">分布式优化与联邦学习</span>，硕士课题做 Non-IID 场景下的自适应动量联邦优化器，理论加实验，论文在投。
       </p>
-      <p>
-        工程侧，我在腾讯科恩实验室参与<b>大规模文件智能分析 Agent 平台</b>的生产化落地（Go + MQ 状态机 + k3s/SCF 双后端 + OpenTelemetry 可观测性，上线两月处理文件 <span class="m">60w+</span>）；在奇安信天工实验室完成基于 LLM 的<b>固件漏洞辅助挖掘</b>，累计 <span class="m">30+ CVE</span>，并基于 LLaMA-Factory 对 DeepSeek-R1-Distill-Qwen-7B 做 LoRA 微调构建漏洞情报 RAG 助手。
-      </p>
-      <p>
-        相信好的系统来自对细节的克制与对问题的诚实；习惯在"为什么有效"与"如何更可靠"之间反复穿梭。GitHub 上维护了从零实现的 <code>Mini-LLM</code> 全链路训练仓库、流形优化器 <code>RMONA</code>、联邦学习 fork <code>FedAda</code> 等。
+      <p data-i18n="about.p2">
+        平时写 Python 和 Go。实习待过腾讯科恩（LLM Agent 平台）和奇安信天工（LLM 辅助漏洞挖掘）。业余喜欢从零造轮子，代码都在 GitHub。
       </p>
     </div>
   </div>
@@ -499,7 +506,7 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§02</span>
-      <h2 class="sec__h2">教育背景<span class="en">Education</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.edu">教育背景<span class="en">Education</span></h2>
       <span class="line"></span>
       <span class="sec__sub">edu.log</span>
     </div>
@@ -507,25 +514,27 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
       <div class="cvrow">
         <div class="cvrow__date">
           2024.09 — 2027.06<br/>
-          <span class="now">在读</span>
-          <span class="loc">南京 · 九龙湖校区</span>
+          <span class="now" data-i18n="edu1.now">在读</span>
+          <span class="loc" data-i18n="edu.loc">南京 · 九龙湖校区</span>
         </div>
         <div class="cvrow__main">
-          <h3>东南大学<span class="org-sub">· 网络空间安全学院</span></h3>
-          <span class="role">工学硕士<span class="at">·</span>M.Eng.</span>
-          <p><b>研究方向：</b>分布式优化、联邦学习、自然语言处理；硕士课题聚焦 Non-IID 数据异质性下的<b>自适应动量联邦优化器</b>，含理论收敛性证明与跨任务实验验证。</p>
-          <p><b>相关课题：</b>非精确 ADMM 通信高效联邦学习（本科毕设）、流形约束优化 RMONA、LLM 全链路训练实践。</p>
+          <h3><img class="badge" src="assets/seu-badge.png" alt="东南大学校徽"/><span data-i18n="edu.school">东南大学</span><span class="org-sub">· <span data-i18n="edu.cyber">网络空间安全学院</span></span></h3>
+          <span class="role" data-i18n="edu1.role">工学硕士<span class="at">·</span>M.Eng.</span>
+          <p data-i18n="edu1.p1"><b>研究方向：</b>分布式优化、联邦学习、自然语言处理。</p>
+          <p data-i18n="edu1.p2"><b>硕士课题：</b><b>数据异质性环境下的联邦自适应 Nesterov 动量优化器</b>——Non-IID 场景下的收敛性证明（<code>O(1/√T)</code>）与跨任务实验验证，论文在投。</p>
+          <p data-i18n="edu1.p3"><b>相关课题：</b>流形约束优化 RMONA、LLM 全链路训练实践。</p>
         </div>
       </div>
       <div class="cvrow">
         <div class="cvrow__date">
           2020.09 — 2024.06<br/>
-          <span class="loc">南京 · 九龙湖校区</span>
+          <span class="loc" data-i18n="edu.loc">南京 · 九龙湖校区</span>
         </div>
         <div class="cvrow__main">
-          <h3>东南大学<span class="org-sub">· 网络空间安全学院</span></h3>
-          <span class="role">工学学士<span class="at">·</span>B.Eng.</span>
-          <p><b>主修课程：</b>数据结构、算法设计与分析、计算机组成原理、操作系统、计算机网络、密码学、网络安全。</p>
+          <h3><img class="badge" src="assets/seu-badge.png" alt="东南大学校徽"/><span data-i18n="edu.school">东南大学</span><span class="org-sub">· <span data-i18n="edu.cyber">网络空间安全学院</span></span></h3>
+          <span class="role" data-i18n="edu2.role">工学学士<span class="at">·</span>B.Eng.</span>
+          <p data-i18n="edu2.p1"><b>主修课程：</b>数据结构、算法设计与分析、计算机组成原理、操作系统、计算机网络、密码学、网络安全。</p>
+          <p data-i18n="edu2.p2"><b>本科毕设：</b><b>基于非精确 ADMM 的通信高效联邦学习优化算法</b>——非精确 ADMM 降低客户端计算成本，结合梯度量化压缩通信开销，效率优于 FedAvg 等基线。</p>
         </div>
       </div>
     </div>
@@ -537,7 +546,7 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§03</span>
-      <h2 class="sec__h2">实习经历<span class="en">Experience</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.exp">实习经历<span class="en">Experience</span></h2>
       <span class="line"></span>
       <span class="sec__sub">3 roles · 2.5+ yrs</span>
     </div>
@@ -546,17 +555,17 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
       <div class="cvrow">
         <div class="cvrow__date">
           2026.05 — now<br/>
-          <span class="now">在职</span>
-          <span class="loc">上海</span>
+          <span class="now" data-i18n="exp1.now">在职</span>
+          <span class="loc" data-i18n="exp1.loc">上海</span>
         </div>
         <div class="cvrow__main">
-          <h3>腾讯科技（上海）<span class="org-sub">| CSIG · 科恩实验室</span></h3>
-          <span class="role">AI Agent 实习生<span class="at">·</span>大规模文件智能分析平台</span>
-          <p>面向威胁情报与安全取证中大规模、异构文件的自动分析需求，针对 LLM 易误提取、长流程上下文膨胀及异步任务执行不稳定等问题，设计并实现生产级 Agent 平台。上线两月分析文件 <span class="m">60w+</span>，提取有效条目 <span class="m">6w+</span>。</p>
+          <h3 data-i18n="exp1.h3">腾讯科技（上海）<span class="org-sub">| CSIG · 科恩实验室</span></h3>
+          <span class="role" data-i18n="exp1.role">AI Agent 实习生<span class="at">·</span>大规模文件智能分析平台</span>
+          <p data-i18n="exp1.p">面向威胁情报与安全取证中大规模、异构文件的自动分析需求，针对 LLM 易误提取、长流程上下文膨胀及异步任务执行不稳定等问题，设计并实现生产级 Agent 平台。上线两月分析文件 <span class="m">60w+</span>，提取有效条目 <span class="m">6w+</span>。</p>
           <ul>
-            <li><b>Agent 开发：</b>基于开源 Pi-Agent 构建 PII 提取与服务器信息分析 Agent；以"证据优先 + 工具最终裁决"、Schema 校验、数据归一化及白名单过滤约束模型输出，通过 subagent 隔离独立子任务降低 token 消耗。</li>
-            <li><b>量化评测：</b>构建 Agent 与文件路由 benchmark；PII Agent 在 40 用例上达 <span class="m">98.8% P / 99.3% R / 99.0% F1</span>；通过文件路由 benchmark 定位意图识别错漏原因并迭代，召回率从 <b>60% → 90%+</b>。</li>
-            <li><b>生产化：</b>使用 <b>Go</b> 实现 MQ 任务状态机，支持 <b>k3s Job / 腾讯云 SCF</b> 双后端；通过 <b>OpenTelemetry</b> 接入 Agent 观测平台，关联主 Agent 与子代理链路，支持任务回放与归因。</li>
+            <li data-i18n="exp1.li1"><b>Agent 开发：</b>基于开源 Pi-Agent 构建 PII 提取与服务器信息分析 Agent；以"证据优先 + 工具最终裁决"、Schema 校验、数据归一化及白名单过滤约束模型输出，通过 subagent 隔离独立子任务降低 token 消耗。</li>
+            <li data-i18n="exp1.li2"><b>量化评测：</b>构建 Agent 与文件路由 benchmark；PII Agent 在 40 用例上达 <span class="m">98.8% P / 99.3% R / 99.0% F1</span>；通过文件路由 benchmark 定位意图识别错漏原因并迭代，召回率从 <b>60% → 90%+</b>。</li>
+            <li data-i18n="exp1.li3"><b>生产化：</b>使用 <b>Go</b> 实现 MQ 任务状态机，支持 <b>k3s Job / 腾讯云 SCF</b> 双后端；通过 <b>OpenTelemetry</b> 接入 Agent 观测平台，关联主 Agent 与子代理链路，支持任务回放与归因。</li>
           </ul>
           <div class="tags">
             <span class="tag">Go</span><span class="tag">MQ state machine</span><span class="tag">k3s Job</span><span class="tag">Tencent SCF</span><span class="tag">OpenTelemetry</span><span class="tag">Pi-Agent</span><span class="tag">subagent</span><span class="tag">benchmark</span>
@@ -567,14 +576,14 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
       <div class="cvrow">
         <div class="cvrow__date">
           2025.02 — 2025.08<br/>
-          <span class="loc">北京 / 远程</span>
+          <span class="loc" data-i18n="exp2.loc">北京 / 远程</span>
         </div>
         <div class="cvrow__main">
-          <h3>奇安信科技集团<span class="org-sub">| 天工实验室</span></h3>
-          <span class="role">AI 安全研究实习生<span class="at">·</span>固件漏洞挖掘 / RAG 漏洞情报</span>
+          <h3 data-i18n="exp2.h3">奇安信科技集团<span class="org-sub">| 天工实验室</span></h3>
+          <span class="role" data-i18n="exp2.role">AI 安全研究实习生<span class="at">·</span>固件漏洞挖掘 / RAG 漏洞情报</span>
           <ul>
-            <li><b>基于 LLM 的固件漏洞辅助挖掘：</b>基于内部逆向分析平台提取固件跨函数高危污点数据流；设计审计 Agent 批量分析与过滤可疑路径，构建基于 Markdown 的<b>长期记忆系统</b>，将核心绕过技巧与厂商特定代码模式沉淀为知识库持续迭代；人工使用 Ghidra、BurpSuite 完成 PoC 验证，实习期间累计获得 <b>30+ CVE 编号</b>。</li>
-            <li><b>基于 RAG 的漏洞情报助手：</b>基于 <b>LLaMA-Factory</b> 框架对 <b>DeepSeek-R1-Distill-Qwen-7B</b> 进行 <b>LoRA 监督微调</b>，内容提取准确率达 <span class="m">89%</span>；构建<b>多阶段检索（粗排 + 精排）</b>RAG 链路，系统 Recall@5 从 <b>62% → 84%</b>。</li>
+            <li data-i18n="exp2.li1"><b>基于 LLM 的固件漏洞辅助挖掘：</b>基于内部逆向分析平台提取固件跨函数高危污点数据流；设计审计 Agent 批量分析与过滤可疑路径，构建基于 Markdown 的<b>长期记忆系统</b>，将核心绕过技巧与厂商特定代码模式沉淀为知识库持续迭代；人工使用 Ghidra、BurpSuite 完成 PoC 验证，实习期间累计获得 <b>30+ CVE 编号</b>。</li>
+            <li data-i18n="exp2.li2"><b>基于 RAG 的漏洞情报助手：</b>基于 <b>LLaMA-Factory</b> 框架对 <b>DeepSeek-R1-Distill-Qwen-7B</b> 进行 <b>LoRA 监督微调</b>，内容提取准确率达 <span class="m">89%</span>；构建<b>多阶段检索（粗排 + 精排）</b>RAG 链路，系统 Recall@5 从 <b>62% → 84%</b>。</li>
           </ul>
           <div class="tags">
             <span class="tag">LLaMA-Factory</span><span class="tag">DeepSeek-R1-Distill-Qwen-7B</span><span class="tag">LoRA SFT</span><span class="tag">RAG</span><span class="tag">Ghidra</span><span class="tag">BurpSuite</span><span class="tag">CVE ×30+</span>
@@ -585,15 +594,15 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
       <div class="cvrow">
         <div class="cvrow__date">
           2023.11 — 2024.03<br/>
-          <span class="loc">南京</span>
+          <span class="loc" data-i18n="exp3.loc">南京</span>
         </div>
         <div class="cvrow__main">
-          <h3>宝马诚迈信息技术<span class="org-sub">| BATechworks</span></h3>
-          <span class="role">AI 实习生<span class="at">·</span>多模态测试 Agent / 知识库自动构建</span>
+          <h3 data-i18n="exp3.h3">宝马诚迈信息技术<span class="org-sub">| BATechworks</span></h3>
+          <span class="role" data-i18n="exp3.role">AI 实习生<span class="at">·</span>多模态测试 Agent / 知识库自动构建</span>
           <ul>
-            <li><b>多模态测试 Agent：</b>针对车机自动化测试高度依赖 UI 控件 ID、维护成本高的问题，构建"感知—规划—执行"架构的多模态 LLM 测试 Agent，结合 OCR 实现复杂 UI 元素的视觉定位与语义理解。</li>
-            <li><b>知识库自动构建：</b>参考 AppAgent 架构实现<b>全自动探索</b>与<b>人类演示学习</b>两种模式，自动生成 UI 元素参考知识库；通过网格覆盖解决无数字标签元素的定位问题。</li>
-            <li><b>成果：</b>在导航、通讯录等车机核心应用中实现约 <b>80%</b> 任务覆盖率。</li>
+            <li data-i18n="exp3.li1"><b>多模态测试 Agent：</b>针对车机自动化测试高度依赖 UI 控件 ID、维护成本高的问题，构建"感知—规划—执行"架构的多模态 LLM 测试 Agent，结合 OCR 实现复杂 UI 元素的视觉定位与语义理解。</li>
+            <li data-i18n="exp3.li2"><b>知识库自动构建：</b>参考 AppAgent 架构实现<b>全自动探索</b>与<b>人类演示学习</b>两种模式，自动生成 UI 元素参考知识库；通过网格覆盖解决无数字标签元素的定位问题。</li>
+            <li data-i18n="exp3.li3"><b>成果：</b>在导航、通讯录等车机核心应用中实现约 <b>80%</b> 任务覆盖率。</li>
           </ul>
           <div class="tags">
             <span class="tag">Multimodal LLM</span><span class="tag">OCR</span><span class="tag">AppAgent</span><span class="tag">perception-planning-action</span><span class="tag">automotive UI</span>
@@ -609,7 +618,7 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§04</span>
-      <h2 class="sec__h2">项目与研究<span class="en">Work</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.work">项目与研究<span class="en">Work</span></h2>
       <span class="line"></span>
       <span class="sec__sub">research + engineering</span>
     </div>
@@ -621,12 +630,12 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
           <span class="loc">github.com/Jiangxiazhe/llm</span>
         </div>
         <div class="cvrow__main">
-          <h3>Mini-LLM 从零实现与全链路训练实践</h3>
+          <h3 data-i18n="work1.h3">Mini-LLM 从零实现与全链路训练实践</h3>
           <span class="role">personal project<span class="at">·</span>PyTorch · DeepSpeed</span>
           <ul>
-            <li><b>模型架构复现：</b>基于 PyTorch 从零搭建类 <b>LLaMA2</b> 架构，手工实现 <b>RoPE</b>、<b>RMSNorm</b>、<b>GQA</b>、<b>SwiGLU</b> 等核心算子组件，完成 <b>215M</b> 参数级别的模型搭建。</li>
-            <li><b>全链路训练：</b>预处理开源数据集，构建从 <b>BPE 分词器</b>训练到 <b>Pretrain</b> 及 <b>SFT</b> 的链路；在双卡 48G <b>RTX 4090</b> 下探索 <b>DeepSpeed ZeRO-1</b> 分片机制，克服显存瓶颈。</li>
-            <li><b>推理部署：</b>实现带 <b>Temperature</b> 采样及 <b>Top-K</b> 算法的解码策略，完成训练到推理闭环。</li>
+            <li data-i18n="work1.li1"><b>模型架构复现：</b>基于 PyTorch 从零搭建类 <b>LLaMA2</b> 架构，手工实现 <b>RoPE</b>、<b>RMSNorm</b>、<b>GQA</b>、<b>SwiGLU</b> 等核心算子组件，完成 <b>215M</b> 参数级别的模型搭建。</li>
+            <li data-i18n="work1.li2"><b>全链路训练：</b>预处理开源数据集，构建从 <b>BPE 分词器</b>训练到 <b>Pretrain</b> 及 <b>SFT</b> 的链路；在双卡 48G <b>RTX 4090</b> 下探索 <b>DeepSpeed ZeRO-1</b> 分片机制，克服显存瓶颈。</li>
+            <li data-i18n="work1.li3"><b>推理部署：</b>实现带 <b>Temperature</b> 采样及 <b>Top-K</b> 算法的解码策略，完成训练到推理闭环。</li>
           </ul>
           <div class="tags">
             <span class="tag">PyTorch</span><span class="tag">LLaMA2</span><span class="tag"><span class="v">RoPE</span></span><span class="tag"><span class="v">RMSNorm</span></span><span class="tag"><span class="v">GQA</span></span><span class="tag"><span class="v">SwiGLU</span></span><span class="tag">BPE tokenizer</span><span class="tag">Pretrain+SFT</span><span class="tag">DeepSpeed ZeRO-1</span><span class="tag">215M params</span>
@@ -637,15 +646,15 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
       <div class="cvrow">
         <div class="cvrow__date">
           2025.09 — 2026.03<br/>
-          <span class="loc">硕士课题 · 在投</span>
+          <span class="loc" data-i18n="work2.loc">硕士课题 · 在投</span>
         </div>
         <div class="cvrow__main">
-          <h3>数据异质性环境下的联邦自适应 Nesterov 动量优化器</h3>
+          <h3 data-i18n="work2.h3">数据异质性环境下的联邦自适应 Nesterov 动量优化器</h3>
           <span class="role">research<span class="at">·</span>Ray · PyTorch</span>
-          <p>基于 <b>Ray 框架</b>搭建分布式联邦学习仿真环境。针对 Non-IID 数据异质性场景下收敛慢、泛化差的问题，在服务器端设计类 Adam 的自适应动量优化算法，融合 <b>Nesterov 动量加速</b>机制，并引入<b>解耦权重衰减</b>。</p>
+          <p data-i18n="work2.p">基于 <b>Ray 框架</b>搭建分布式联邦学习仿真环境。针对 Non-IID 数据异质性场景下收敛慢、泛化差的问题，在服务器端设计类 Adam 的自适应动量优化算法，融合 <b>Nesterov 动量加速</b>机制，并引入<b>解耦权重衰减</b>。</p>
           <ul>
-            <li><b>理论推导：</b>在非凸问题标准假设下证明收敛速率 <code>O(1/√T)</code>，与一阶方法在该类问题上的最优收敛速率相匹配。</li>
-            <li><b>实验验证：</b>在 CIFAR-10/100 上对 ResNet18 与 ViT 训练，准确率及收敛速率均优于 FedAvg、FedAdam 等基线；在 RoBERTa-Base <b>LoRA 微调</b>任务上同样优于基线。</li>
+            <li data-i18n="work2.li1"><b>理论推导：</b>在非凸问题标准假设下证明收敛速率 <code>O(1/√T)</code>，与一阶方法在该类问题上的最优收敛速率相匹配。</li>
+            <li data-i18n="work2.li2"><b>实验验证：</b>在 CIFAR-10/100 上对 ResNet18 与 ViT 训练，准确率及收敛速率均优于 FedAvg、FedAdam 等基线；在 RoBERTa-Base <b>LoRA 微调</b>任务上同样优于基线。</li>
           </ul>
           <div class="tags">
             <span class="tag">Ray</span><span class="tag">FedAvg/FedAdam baselines</span><span class="tag"><span class="v">Nesterov momentum</span></span><span class="tag"><span class="v">decoupled weight decay</span></span><span class="tag">Non-IID / Dirichlet</span><span class="tag">ResNet18 · ViT · RoBERTa-LoRA</span><span class="tag">O(1/√T)</span>
@@ -661,24 +670,9 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
         <div class="cvrow__main">
           <h3>RMONA — Muon meets manifolds</h3>
           <span class="role">open source<span class="at">·</span>PyTorch optimizer</span>
-          <p>PyTorch 优化器实现，将 Muon 风格的正交化更新与 Stiefel 流形约束结合，用于正交 RNN 等需要保持正交性的参数训练。含 Stiefel 流形工具与正交 RNN 模型实现，配套 PMNIST 旋转 MNIST 与矩阵分解实验。</p>
+          <p data-i18n="work3.p">PyTorch 优化器实现，将 Muon 风格的正交化更新与 Stiefel 流形约束结合，用于正交 RNN 等需要保持正交性的参数训练。含 Stiefel 流形工具与正交 RNN 模型实现，配套 PMNIST 旋转 MNIST 与矩阵分解实验。</p>
           <div class="tags">
             <span class="tag">PyTorch</span><span class="tag"><span class="v">Muon</span></span><span class="tag"><span class="v">Stiefel manifold</span></span><span class="tag">orthogonal RNN</span><span class="tag">PMNIST</span>
-          </div>
-        </div>
-      </div>
-      <!-- 本科毕设 -->
-      <div class="cvrow">
-        <div class="cvrow__date">
-          2024<br/>
-          <span class="loc">本科毕业设计</span>
-        </div>
-        <div class="cvrow__main">
-          <h3>基于非精确 ADMM 的通信高效联邦学习优化算法</h3>
-          <span class="role">B.Eng. thesis<span class="at">·</span>ADMM · quantization</span>
-          <p>针对联邦学习中通信开销大、计算成本高的瓶颈，通过<b>非精确 ADMM 算法</b>减少客户端本地计算成本，并结合<b>通信量化技术</b>减少通信开销，在保持高收敛速率的同时，计算效率与通信效率均显著高于 FedAvg 等基线。</p>
-          <div class="tags">
-            <span class="tag">inexact ADMM</span><span class="tag">gradient quantization</span><span class="tag">FedAvg baseline</span>
           </div>
         </div>
       </div>
@@ -691,15 +685,15 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§05</span>
-      <h2 class="sec__h2">量化概览<span class="en">Stats</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.stats">量化概览<span class="en">Stats</span></h2>
       <span class="line"></span>
       <span class="sec__sub">aggregate</span>
     </div>
     <div class="stats">
-      <div class="stat"><div class="stat__n">30+</div><div class="stat__l">CVE</div><div class="stat__s">实习期累计编号</div></div>
-      <div class="stat"><div class="stat__n">60w+</div><div class="stat__l">Files</div><div class="stat__s">Agent 平台两月处理量</div></div>
-      <div class="stat"><div class="stat__n">99.0%</div><div class="stat__l">F1</div><div class="stat__s">PII Agent · 40 用例</div></div>
-      <div class="stat"><div class="stat__n">32/992</div><div class="stat__l">Rank</div><div class="stat__s">Kaggle 全球榜</div></div>
+      <div class="stat"><div class="stat__n">30+</div><div class="stat__l">CVE</div><div class="stat__s" data-i18n="stat1.s">实习期累计编号</div></div>
+      <div class="stat"><div class="stat__n">3</div><div class="stat__l">Internships</div><div class="stat__s" data-i18n="stat2.s">腾讯 · 奇安信 · 宝马</div></div>
+      <div class="stat"><div class="stat__n">2</div><div class="stat__l">National Awards</div><div class="stat__s" data-i18n="stat3.s">DataCon 一等 · 华为杯三等</div></div>
+      <div class="stat"><div class="stat__n">3.2%</div><div class="stat__l">Kaggle Top</div><div class="stat__s" data-i18n="stat4.s">全球 992 支队伍</div></div>
     </div>
   </div>
 </section>
@@ -709,7 +703,7 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§06</span>
-      <h2 class="sec__h2">开源仓库<span class="en">Repositories</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.repos">开源仓库<span class="en">Repositories</span></h2>
       <span class="line"></span>
       <a class="sec__sub" href="https://github.com/Jiangxiazhe?tab=repositories" target="_blank" rel="noopener">github.com/Jiangxiazhe ↗</a>
     </div>
@@ -719,7 +713,7 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
       </div>
       <a class="repos__row" href="https://github.com/Jiangxiazhe/llm" target="_blank" rel="noopener" role="row">
         <span class="name">llm</span>
-        <span class="desc">从零实现与理解大语言模型（LLM）完整训练链路</span>
+        <span class="desc" data-i18n="repo1.desc">从零实现与理解大语言模型（LLM）完整训练链路</span>
         <span class="lang jupyter">Jupyter</span>
         <span class="stars">0</span>
         <span class="forks">0</span>
@@ -759,20 +753,6 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
         <span class="stars">0</span>
         <span class="forks">0</span>
       </a>
-      <a class="repos__row" href="https://github.com/Jiangxiazhe/Federated-Learning-Paper" target="_blank" rel="noopener" role="row">
-        <span class="name">Federated-Learning-Paper</span>
-        <span class="desc">The research about FedLearning · reading notes</span>
-        <span class="lang none">—</span>
-        <span class="stars">0</span>
-        <span class="forks">0</span>
-      </a>
-      <a class="repos__row" href="https://github.com/Jiangxiazhe/yolov5" target="_blank" rel="noopener" role="row">
-        <span class="name">yolov5</span>
-        <span class="desc">YOLOv5 · forked for experiments</span>
-        <span class="lang none">—</span>
-        <span class="stars">0</span>
-        <span class="forks">0</span>
-      </a>
     </div>
   </div>
 </section>
@@ -782,39 +762,39 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="sec__head">
       <span class="sec__num">§07</span>
-      <h2 class="sec__h2">竞赛获奖<span class="en">Awards</span></h2>
+      <h2 class="sec__h2" data-i18n="sec.awards">竞赛获奖<span class="en">Awards</span></h2>
       <span class="line"></span>
       <span class="sec__sub">4 honors</span>
     </div>
     <div class="cvlist">
       <div class="cvrow">
-        <div class="cvrow__date">2025.01<br/><span class="loc">全国</span></div>
+        <div class="cvrow__date">2025.01<br/><span class="loc" data-i18n="a.loc.nat">全国</span></div>
         <div class="cvrow__main">
-          <h3>DataCon 2024 漏洞分析赛道</h3>
-          <span class="role">全国一等奖<span class="at">·</span>National First Prize</span>
-          <p>由中科院信工所与清华联办的安全数据竞赛，在漏洞分析赛道获全国一等奖。</p>
+          <h3 data-i18n="a1.h3">DataCon 2024 漏洞分析赛道</h3>
+          <span class="role" data-i18n="a1.role">全国一等奖<span class="at">·</span>National First Prize</span>
+          <p data-i18n="a1.p">由中科院信工所与清华联办的安全数据竞赛，在漏洞分析赛道获全国一等奖。</p>
         </div>
       </div>
       <div class="cvrow">
-        <div class="cvrow__date">2025.08<br/><span class="loc">全球</span></div>
+        <div class="cvrow__date">2025.08<br/><span class="loc" data-i18n="a2.loc">全球</span></div>
         <div class="cvrow__main">
           <h3>Kaggle · Fake or Real: The Impostor Hunt in Texts</h3>
-          <span class="role">全球排名 <span class="m">32 / 992</span></span>
-          <p>文本真伪判别竞赛，最终位列全球前 3.2%。</p>
+          <span class="role" data-i18n="a2.role">全球排名 <span class="m">32 / 992</span></span>
+          <p data-i18n="a2.p">文本真伪判别竞赛，最终位列全球前 3.2%。</p>
         </div>
       </div>
       <div class="cvrow">
-        <div class="cvrow__date">2025.09<br/><span class="loc">全国</span></div>
+        <div class="cvrow__date">2025.09<br/><span class="loc" data-i18n="a.loc.nat">全国</span></div>
         <div class="cvrow__main">
-          <h3>2025 华为杯数学建模竞赛</h3>
-          <span class="role">国家级三等奖</span>
+          <h3 data-i18n="a3.h3">2025 华为杯数学建模竞赛</h3>
+          <span class="role" data-i18n="a3.role">国家级三等奖</span>
         </div>
       </div>
       <div class="cvrow">
-        <div class="cvrow__date">2025.03<br/><span class="loc">区域</span></div>
+        <div class="cvrow__date">2025.03<br/><span class="loc" data-i18n="a4.loc">区域</span></div>
         <div class="cvrow__main">
-          <h3>中兴"智绘时空"挑战赛</h3>
-          <span class="role">区域优胜奖</span>
+          <h3 data-i18n="a4.h3">中兴"智绘时空"挑战赛</h3>
+          <span class="role" data-i18n="a4.role">区域优胜奖</span>
         </div>
       </div>
     </div>
@@ -828,19 +808,19 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__cta">
-        <h3>欢迎交流合作与研究讨论</h3>
+        <h3 data-i18n="footer.h3">欢迎交流合作与研究讨论</h3>
         <p>Open to research collaboration & engineering opportunities.</p>
       </div>
       <div class="footer__contacts">
         <a href="mailto:784985696@qq.com"><span class="l">email</span>784985696@qq.com</a>
         <a href="https://github.com/Jiangxiazhe" target="_blank" rel="noopener"><span class="l">github</span>github.com/Jiangxiazhe</a>
         <div><span class="l">phone</span>(+86) 176-0204-8883</div>
-        <div><span class="l">loc</span>东南大学 · 南京</div>
+        <div data-i18n="footer.loc"><span class="l">loc</span>东南大学 · 南京</div>
       </div>
     </div>
     <div class="footer__bottom">
       <span class="sigil">黄</span>
-      <span>© 2026 Huang Zehao · 黄泽豪 · CC BY-NC 4.0</span>
+      <span data-i18n="footer.copy">© 2026 Huang Zehao · 黄泽豪 · CC BY-NC 4.0</span>
       <span>built with restraint · hosted on GitHub Pages</span>
     </div>
   </div>
@@ -899,6 +879,107 @@ code, kbd, samp{font-family:var(--mono);font-size:.88em;background:var(--accent-
     btn.addEventListener('click', () => toggle());
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
   }
+
+  // 中 / EN 切换
+  const I18N_EN = {
+    'hero.name': `Huang Zehao<span class="en">黄泽豪 · Huang Zehao</span>`,
+    'hero.tag1': `<b>Southeast University</b><span class="sep">/</span>Cyber Science &amp; Engineering<span class="sep">/</span>MSc candidate<span class="sep">·</span><b>Class of 2027</b>`,
+    'hero.tag2': `Interests: <b>Distributed Optimization</b> · <b>Federated Learning</b> · <b>LLM Agent Engineering</b> · <b>AI Security</b>`,
+    'kv.loc': `Nanjing · Southeast University`,
+    'kv.status': `Interning · open to 2027 fall offers`,
+    'card.name': `Huang Zehao`,
+    'card.school': `SEU / CyberSec`,
+    'sec.about': `About<span class="en">关于</span>`,
+    'sec.edu': `Education<span class="en">教育背景</span>`,
+    'sec.exp': `Experience<span class="en">实习经历</span>`,
+    'sec.work': `Work<span class="en">项目与研究</span>`,
+    'sec.stats': `Stats<span class="en">量化概览</span>`,
+    'sec.repos': `Repositories<span class="en">开源仓库</span>`,
+    'sec.awards': `Awards<span class="en">竞赛获奖</span>`,
+    'about.p1': `B.Eng. and now M.Eng. candidate, both at the School of Cyber Science &amp; Engineering, Southeast University. My research is <span class="kw">distributed optimization &amp; federated learning</span> — my thesis builds an adaptive-momentum federated optimizer for Non-IID settings, theory plus experiments, paper under submission.`,
+    'about.p2': `I write Python and Go. I interned at Tencent Keen Security Lab (LLM agent platform) and Qi-Anxin Tiange Lab (LLM-assisted vulnerability discovery). In my spare time I like building wheels from scratch — the code is on GitHub.`,
+    'edu1.now': `current`,
+    'edu.loc': `Nanjing · Jiulonghu Campus`,
+    'edu.school': `Southeast University`,
+    'edu.cyber': `School of Cyber Science &amp; Engineering`,
+    'edu1.role': `M.Eng. candidate`,
+    'edu1.p1': `<b>Research:</b> distributed optimization, federated learning, NLP.`,
+    'edu1.p2': `<b>Thesis:</b> <b>federated adaptive Nesterov-momentum optimizer under data heterogeneity</b> — convergence proof (<code>O(1/√T)</code>) for Non-IID settings with cross-task experiments; paper under submission.`,
+    'edu1.p3': `<b>Related work:</b> manifold-constrained optimization (RMONA), full-pipeline LLM training from scratch.`,
+    'edu2.role': `B.Eng.`,
+    'edu2.p1': `<b>Coursework:</b> data structures, algorithm design &amp; analysis, computer organization, operating systems, computer networks, cryptography, network security.`,
+    'edu2.p2': `<b>Undergrad thesis:</b> <b>communication-efficient federated learning via inexact ADMM</b> — inexact ADMM to cut client-side computation plus gradient quantization to cut communication cost; more efficient than FedAvg-style baselines.`,
+    'exp1.now': `current`,
+    'exp1.loc': `Shanghai`,
+    'exp1.h3': `Tencent (Shanghai)<span class="org-sub">| CSIG · Keen Security Lab</span>`,
+    'exp1.role': `AI Agent Intern<span class="at">·</span>Large-scale file intelligence platform`,
+    'exp1.p': `A production-grade agent platform for automated analysis of massive, heterogeneous files in threat intelligence and security forensics, tackling LLM extraction errors, context bloat in long pipelines, and unstable async execution. <span class="m">600k+</span> files analyzed and <span class="m">60k+</span> valid entries extracted within two months of launch.`,
+    'exp1.li1': `<b>Agent development:</b> built PII-extraction and server-info analysis agents on the open-source Pi-Agent; constrained model output via "evidence-first + tool-final-arbitration", schema validation, data normalization and whitelisting; isolated independent subtasks into subagents to cut token usage.`,
+    'exp1.li2': `<b>Evaluation:</b> built benchmarks for agents and file routing; the PII agent reached <span class="m">98.8% P / 99.3% R / 99.0% F1</span> on 40 cases; diagnosed intent-recognition failures with the routing benchmark, improving recall from <b>60% → 90%+</b>.`,
+    'exp1.li3': `<b>Productionization:</b> implemented an MQ task state machine in <b>Go</b> with <b>k3s Job / Tencent SCF</b> dual backends; integrated <b>OpenTelemetry</b> observability, linking main-agent and subagent traces with task replay and attribution.`,
+    'exp2.loc': `Beijing / Remote`,
+    'exp2.h3': `Qi-Anxin Group<span class="org-sub">| Tiange Lab</span>`,
+    'exp2.role': `AI Security Research Intern<span class="at">·</span>Firmware vuln discovery / RAG threat intel`,
+    'exp2.li1': `<b>LLM-assisted firmware vulnerability discovery:</b> extracted cross-function high-risk taint data flows from firmware on an in-house reverse-engineering platform; designed an audit agent to batch-analyze and filter suspicious paths; built a Markdown-based <b>long-term memory system</b> distilling bypass techniques and vendor-specific code patterns into an evolving knowledge base; manually verified PoCs with Ghidra and BurpSuite — <b>30+ CVE IDs</b> assigned during the internship.`,
+    'exp2.li2': `<b>RAG-based vulnerability intel assistant:</b> LoRA SFT of <b>DeepSeek-R1-Distill-Qwen-7B</b> via <b>LLaMA-Factory</b>, reaching <span class="m">89%</span> extraction accuracy; built a <b>multi-stage retrieval (coarse + fine ranking)</b> RAG pipeline, improving Recall@5 from <b>62% → 84%</b>.`,
+    'exp3.loc': `Nanjing`,
+    'exp3.h3': `BATechworks<span class="org-sub">| BMW JV · Nanjing</span>`,
+    'exp3.role': `AI Intern<span class="at">·</span>Multimodal testing agent / auto knowledge base`,
+    'exp3.li1': `<b>Multimodal testing agent:</b> to reduce heavy reliance on UI control IDs (and the maintenance cost) in head-unit test automation, built a multimodal LLM testing agent with a perception–planning–execution architecture, combining OCR for visual grounding and semantic understanding of complex UI elements.`,
+    'exp3.li2': `<b>Automatic knowledge-base construction:</b> following the AppAgent architecture, implemented <b>fully automatic exploration</b> and <b>learning from human demonstration</b> modes to auto-generate a UI-element reference knowledge base; solved localization of unlabeled elements via grid overlay.`,
+    'exp3.li3': `<b>Outcome:</b> about <b>80%</b> task coverage on core head-unit apps such as navigation and contacts.`,
+    'work1.h3': `Mini-LLM: from-scratch implementation &amp; full training pipeline`,
+    'work1.li1': `<b>Architecture reproduction:</b> built a <b>LLaMA2</b>-style model from scratch in PyTorch, hand-implementing <b>RoPE</b>, <b>RMSNorm</b>, <b>GQA</b>, <b>SwiGLU</b> and other core components, up to <b>215M</b> parameters.`,
+    'work1.li2': `<b>Full training pipeline:</b> preprocessed open datasets and built the pipeline from <b>BPE tokenizer</b> training to <b>pretraining</b> and <b>SFT</b>; explored <b>DeepSpeed ZeRO-1</b> sharding on dual 48G <b>RTX 4090</b> GPUs to overcome memory limits.`,
+    'work1.li3': `<b>Inference:</b> implemented decoding with <b>temperature</b> sampling and <b>top-K</b>, closing the train-to-inference loop.`,
+    'work2.loc': `Master's thesis · under submission`,
+    'work2.h3': `Federated adaptive Nesterov-momentum optimizer under data heterogeneity`,
+    'work2.p': `Built a distributed federated-learning simulation environment on <b>Ray</b>. For slow convergence and poor generalization under Non-IID data heterogeneity, designed a server-side Adam-like adaptive-momentum algorithm with <b>Nesterov acceleration</b> and <b>decoupled weight decay</b>.`,
+    'work2.li1': `<b>Theory:</b> proved an <code>O(1/√T)</code> convergence rate under standard non-convex assumptions, matching the optimal rate of first-order methods on this problem class.`,
+    'work2.li2': `<b>Experiments:</b> trained ResNet18 and ViT on CIFAR-10/100, beating FedAvg, FedAdam and other baselines in both accuracy and convergence speed; also better on <b>RoBERTa-Base LoRA</b> fine-tuning.`,
+    'work3.p': `A PyTorch optimizer combining Muon-style orthogonalized updates with Stiefel-manifold constraints, for parameters that must stay orthogonal (e.g., orthogonal RNNs). Includes Stiefel manifold utilities, an orthogonal RNN implementation, and PMNIST / matrix-factorization experiments.`,
+    'stat1.s': `CVEs assigned in internships`,
+    'stat2.s': `Tencent · Qi-Anxin · BMW JV`,
+    'stat3.s': `DataCon 1st Prize · Huawei Cup 3rd`,
+    'stat4.s': `global · 992 teams`,
+    'repo1.desc': `From-scratch implementation of the full LLM training pipeline`,
+    'a.loc.nat': `National`,
+    'a1.h3': `DataCon 2024 · Vulnerability Analysis Track`,
+    'a1.role': `National First Prize`,
+    'a1.p': `Security data competition co-hosted by IIE (CAS) and Tsinghua; national first prize in the vulnerability analysis track.`,
+    'a2.loc': `Global`,
+    'a2.role': `Ranked <span class="m">32 / 992</span> worldwide`,
+    'a2.p': `Text authenticity detection; finished in the global top 3.2%.`,
+    'a3.h3': `2025 Huawei Cup Mathematical Contest in Modeling`,
+    'a3.role': `National Third Prize`,
+    'a4.loc': `Regional`,
+    'a4.h3': `ZTE "Intelligent Spacetime" Challenge`,
+    'a4.role': `Regional Excellence Award`,
+    'footer.h3': `Open to collaboration &amp; discussion`,
+    'footer.loc': `<span class="l">loc</span>Southeast University · Nanjing`,
+    'footer.copy': `© 2026 Huang Zehao · CC BY-NC 4.0`
+  };
+  const zhCache = new Map();
+  const langBtn = document.getElementById('langBtn');
+  let curLang = 'zh';
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'zh') curLang = saved;
+  } catch (e) {}
+  const applyLang = lang => {
+    curLang = lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (!zhCache.has(k)) zhCache.set(k, el.innerHTML);
+      const en = I18N_EN[k];
+      el.innerHTML = (lang === 'en' && en !== undefined) ? en : zhCache.get(k);
+    });
+    if (langBtn) langBtn.textContent = lang === 'en' ? '中' : 'EN';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  };
+  if (langBtn) langBtn.addEventListener('click', () => applyLang(curLang === 'en' ? 'zh' : 'en'));
+  if (curLang === 'en') applyLang('en');
 })();
 </script>
 </body>
